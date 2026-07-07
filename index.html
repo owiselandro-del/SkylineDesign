@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skyline Design Intérieur - Spécialiste du placoplâtre à Yaoundé</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Swiper.js pour carrousel -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    
+    <style>
+        /* --- RESET & VARIABLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        :root {
+            --primary-color: #0f0f0f; /* Noir ultra-moderne */
+            --accent-color: #4b9be6;  /* Bleu doux, pas trop fort */
+            --text-dark: #333333;
+            --text-light: #ffffff;
+            --bg-light: #f4f7fb;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            color: var(--text-dark);
+            background-color: #ffffff;
+            line-height: 1.6;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            z-index: 1000;
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .logo span {
+            color: var(--accent-color);
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+        .menu-toggle {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 75vh; /* 3/4 de la hauteur pour mieux cadrer */
+            background: linear-gradient(rgba(15, 15, 15, 0.45), rgba(15, 15, 15, 0.45)), url('images/hero.jpg') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--text-light);
+            padding: 30px 20px;
+            background-position: center center;
+        }
+        .hero-content h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+        .hero-content p {
+            font-size: 20px;
+            margin-bottom: 35px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .btn {
+            display: inline-block;
+            padding: 14px 35px;
+            background-color: var(--accent-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: background 0.3s, transform 0.2s;
+        }
+        .btn:hover {
+            background-color: #357fc0;
+            transform: translateY(-2px);
+        }
+
+        /* --- SECTIONS COMMUNES --- */
+        section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+            position: relative;
+            color: var(--primary-color);
+            text-transform: uppercase;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent-color);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* --- SERVICES --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .service-card {
+            background: var(--bg-light);
+            padding: 40px 30px;
+            border-radius: 6px;
+            text-align: center;
+            border-top: 4px solid transparent;
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-top-color: var(--accent-color);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+        .service-card i {
+            font-size: 40px;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+        .service-card h3 {
+            margin-bottom: 15px;
+            font-size: 22px;
+            color: var(--primary-color);
+        }
+
+        /* --- PORTFOLIO / REALISATIONS --- */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .portfolio-item {
+            position: relative;
+            border-radius: 6px;
+            overflow: hidden;
+            height: 280px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        .portfolio-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(30, 41, 59, 0.9);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            opacity: 0;
+            transition: opacity 0.3s;
+            padding: 20px;
+            text-align: center;
+        }
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+        }
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        /* --- SWIPER PORTFOLIO --- */
+        .portfolio-swiper {
+            position: relative;
+            padding: 20px 0;
+        }
+        .swiper-slide {
+            height: auto;
+        }
+        .swiper-button-prev,
+        .swiper-button-next {
+            color: var(--accent-color);
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+        .swiper-button-prev:hover,
+        .swiper-button-next:hover {
+            background: var(--accent-color);
+            color: white;
+        }
+        .swiper-pagination-bullet {
+            background: var(--accent-color);
+            opacity: 0.4;
+        }
+        .swiper-pagination-bullet-active {
+            opacity: 1;
+        }
+
+        /* --- SECTION À PROPOS --- */
+        .about-container {
+            display: grid;
+            grid-template-columns: 0.5fr 1.5fr;
+            gap: 40px;
+            align-items: flex-start;
+        }
+        .about-image {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            max-width: 280px;
+        }
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 8px;
+        }
+        .about-content h2 {
+            font-size: 32px;
+            margin-bottom: 30px;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+        .about-content p {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: #555;
+            text-align: justify;
+        }
+        .about-highlights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .highlight-box {
+            background: var(--bg-light);
+            padding: 20px;
+            border-radius: 6px;
+            border-left: 4px solid var(--accent-color);
+        }
+        .highlight-box h4 {
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .highlight-box p {
+            margin: 0;
+            font-size: 14px;
+            color: #666;
+        }
+        @media (max-width: 768px) {
+            .about-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .about-highlights {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* --- SECTION STATISTIQUES --- */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        .stat-box {
+            background: linear-gradient(135deg, var(--accent-color), #357fc0);
+            color: white;
+            padding: 40px 30px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(75, 155, 230, 0.2);
+            transition: transform 0.3s;
+        }
+        .stat-box:hover {
+            transform: translateY(-5px);
+        }
+        .stat-box .number {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: block;
+        }
+        .stat-box .label {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* --- SECTION FAQ --- */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .faq-item {
+            background: var(--bg-light);
+            border-radius: 6px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            transition: box-shadow 0.3s;
+        }
+        .faq-item:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .faq-question {
+            background: var(--primary-color);
+            color: white;
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        .faq-question:hover {
+            background: #1a1a1a;
+        }
+        .faq-question i {
+            transition: transform 0.3s;
+        }
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+        .faq-answer {
+            padding: 20px;
+            display: none;
+            color: #666;
+            line-height: 1.8;
+        }
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+        }
+        .contact-info h3 {
+            font-size: 26px;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        .contact-info p {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 16px;
+        }
+        .whatsapp-link i {
+            color: #25D366;
+            font-size: 20px;
+            margin-left: 8px;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            background: #25D366;
+            color: white;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 18px rgba(37,211,102,0.25);
+            z-index: 1100;
+            transition: transform 0.15s ease;
+        }
+        .whatsapp-float:hover { transform: scale(1.08); }
+        .contact-info i {
+            color: var(--accent-color);
+            font-size: 20px;
+            width: 25px;
+            text-align: center;
+        }
+        .contact-info a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .contact-info a:hover {
+            color: var(--accent-color);
+        }
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            font-size: 16px;
+            background-color: var(--bg-light);
+        }
+        .contact-form textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        .contact-form button {
+            border: none;
+            cursor: pointer;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 14px;
+            border-top: 3px solid var(--accent-color);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                padding: 20px;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+                text-align: center;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .hero-content h1 {
+                font-size: 32px;
+            }
+            .hero-content p {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barre de navigation -->
+    <header>
+        <nav class="nav-container">
+            <a href="#" class="logo">Skyline<span> Design Intérieur</span></a>
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#realisations">Nos Réalisations</a></li>
+                <li><a href="#apropos">À propos</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+        <!-- Section Accueil (Hero) -->
+        <!-- Placez ces fichiers dans le dossier images/ à côté de ce fichier HTML :
+            hero.jpg       <- https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1600&q=80
+            portfolio1.jpg <- https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=600&q=80
+            portfolio2.jpg <- https://images.unsplash.com/photo-1600585154208-6b7f7d6d1f8a?auto=format&fit=crop&w=600&q=80
+            portfolio3.jpg <- https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=600&q=80
+        -->
+        <section id="accueil" class="hero" style="max-width: none; padding: 0;">
+        <div class="hero-content">
+            <h1>Skyline Design Intérieur</h1>
+            <p>Spécialiste des travaux de placoplâtre et d'aménagement sur mesure à Yaoundé. Nous transformons vos espaces avec précision et élégance.</p>
+            <a href="#contact" class="btn">Demander un devis</a>
+        </div>
+    </section>
+
+    <!-- Section Services -->
+    <section id="services">
+        <h2 class="section-title">Nos Spécialités</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-heading"></i>
+                <h3>Plafonds en Placo</h3>
+                <p>Conception et pose de plafonds plats épurés ou décoratifs modernes pour structurer vos volumes et intégrer vos luminaires.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-columns"></i>
+                <h3>Murs & Cloisons</h3>
+                <p>Création et distribution de vos espaces intérieurs grâce à des cloisons robustes, idéales pour l'isolation thermique et acoustique.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-box-open"></i>
+                <h3>Coffrages & Poteaux</h3>
+                <p>Habillage technique et réalisation de poteaux en placoplatre sur mesure pour dissimuler discrètement les tuyauteries sanitaires et câblages.</p>
+            </div>
+        </div>
+
+        <!-- Statistiques -->
+        <div class="stats-container">
+            <div class="stat-box">
+                <span class="number">20+</span>
+                <span class="label">Projets Réalisés</span>
+            </div>
+            <div class="stat-box">
+                <span class="number">2-3j</span>
+                <span class="label">Micro-projets</span>
+            </div>
+            <div class="stat-box">
+                <span class="number">2-3 sem</span>
+                <span class="label">Grands Projets</span>
+            </div>
+            <div class="stat-box">
+                <span class="number">100%</span>
+                <span class="label">Satisfaits</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Réalisations -->
+    <section id="realisations">
+        <h2 class="section-title">Nos Réalisations</h2>
+        <div class="swiper portfolio-swiper">
+            <div class="swiper-wrapper"></div>
+            <!-- Pagination et navigation -->
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
+        </div>
+    </section>
+
+    <!-- Section À Propos -->
+    <section id="apropos">
+        <h2 class="section-title">À propos de Landry Simo</h2>
+        <div class="about-container">
+            <div class="about-image">
+                <img src="images/Landry Simo.jpg" alt="Landry Simo - Fondateur de Skyline Design Intérieur">
+            </div>
+            <div class="about-content">
+                <h2>Landry Simo - Fondateur</h2>
+                <p>Titulaire d'une licence en génie civil et spécialiste en décoration d'intérieur, j'ai acquis une solide expérience de <strong>4 ans en tant que salarié</strong> dans le secteur de la finition et de l'aménagement intérieur à Yaoundé. Cette période m'a permis de maîtriser tous les aspects des travaux de placoplâtre, de la conception à la réalisation.</p>
+                <p>Porté par ma passion pour l'entrepreneuriat et mon désir d'évolution personnelle, j'ai décidé de lancer <strong>Skyline Design Intérieur</strong>, une entreprise dédiée aux travaux de finition intérieure de haute qualité. Notre mission : transformer vos espaces avec précision, rapidité et élégance.</p>
+                <p>En parallèle, je développe également une <strong>application de calcul placo</strong> révolutionnaire qui facilite l'établissement des devis, permettant à nos clients de recevoir des estimations précises et fiables en seulement <strong>1 heure</strong>.</p>
+                <div class="about-highlights">
+                    <div class="highlight-box">
+                        <h4><i class="fas fa-users"></i> Équipe Dynamique</h4>
+                        <p>Une équipe jeune, compétente et passionnée, spécialisée dans les travaux de placoplâtre haut de gamme.</p>
+                    </div>
+                    <div class="highlight-box">
+                        <h4><i class="fas fa-bolt"></i> Exécution Rapide</h4>
+                        <p>Nous sommes reconnus pour notre rapidité d'exécution sans compromis sur la qualité des finitions.</p>
+                    </div>
+                    <div class="highlight-box">
+                        <h4><i class="fas fa-calculator"></i> Devis Rapides</h4>
+                        <p>Grâce à notre application, les devis sont établis en seulement 1 heure avec une grande précision.</p>
+                    </div>
+                    <div class="highlight-box">
+                        <h4><i class="fas fa-graduation-cap"></i> Expertise</h4>
+                        <p>Ingénieur en génie civil avec plus de 4 ans d'expérience pratique dans le secteur du 2nd oeuvre finition.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section FAQ -->
+    <section id="faq">
+        <h2 class="section-title">Questions Fréquentes</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Comment fonctionne la tarification des devis ?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    Nous proposons deux types de devis : <strong>(1) Devis gratuit au m²</strong> : une estimation rapide basée sur les m² de votre projet (plafond plat, décoratif, etc.). <strong>(2) Devis détaillé payant</strong> : un devis complet et précis qui sera <strong>100% remboursable à la signature du contrat</strong>. Cela nous permet d'éviter les visites inutiles et de respecter le temps de notre équipe et de nos techniciens. Tarifs : à partir de <strong>15.000 FCFA/m²</strong> pour plafonds plat, <strong>18.000 FCFA/m²</strong> pour plafonds avec décoration. Pour les grands projets (100m²+), les prix sont négociables.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Quels sont les délais d'exécution ?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    Nos délais dépendent de la taille et de la complexité de votre projet. <strong>Micro-projets</strong> (petits salons, chambres, petits espaces) : <strong>2 à 3 jours</strong>. <strong>Grands projets</strong> (bureaux, commerces, surfaces importantes) : <strong>selon la complexité et la charge du projet</strong>. Notre équipe est reconnue pour son ultra-rapidité d'exécution sans compromis sur la qualité des finitions.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Comment puis-je obtenir un devis détaillé ?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    Pour un devis détaillé, veuillez remplir le formulaire de contact ou nous appeler directement au <strong>+237 679 45 55 90</strong> (WhatsApp disponible). Un technicien se déplacera pour évaluer votre projet sur site. Le devis détaillé coûte <strong>10.000 FCFA</strong>, mais cette somme sera <strong>intégralement remboursée à la signature du contrat</strong> avec nous.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Sur quels types de projets intervenez-vous ?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    Nous intervenons sur tous types de projets : résidentiels (maisons, appartements), commerciaux (bureaux, boutiques), ou publics. Nos spécialités incluent plafonds plats ou décorés, cloisons, coffrages, habillage de poteaux, et tout travail de finition en placoplatre. Contactez-nous pour discuter de votre projet spécifique.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Contact -->
+    <section id="contact">
+        <h2 class="section-title">Contactez-nous</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Confiez-nous vos chantiers</h3>
+                <p>Pour toute demande de renseignements ou pour obtenir une estimation de votre projet de finition, contactez directement notre équipe.</p>
+                <p><i class="fas fa-phone-alt"></i> Téléphone : <a href="tel:+237679455590">+237 679 45 55 90</a>
+                    <a href="https://wa.me/237679455590" target="_blank" rel="noopener" class="whatsapp-link" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                </p>
+                <p><i class="fas fa-map-marker-alt"></i> Localisation : Carrefour Anguissa, Yaoundé, Cameroun</p>
+                <p><i class="fas fa-clock"></i> Disponibilité : Sur rendez-vous à Anguissa</p>
+                <!-- Google Map -->
+                <div style="margin-top: 30px; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3979.7328903155404!2d11.502857!3d3.848870!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x108bcf63d99f71e7%3A0x1234567890ab!2sCarrefour%20Anguissa%2C%20Yaound%C3%A9!5e0!3m2!1sfr!2scm!4v1234567890" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+            <form class="contact-form" id="contactForm">
+                <input type="text" id="user_name" placeholder="Votre nom complet" required>
+                <input type="email" id="user_email" placeholder="Votre adresse e-mail" required>
+                <input type="text" id="project_type" placeholder="Type de projet (ex. : plafond décoratif, habillage de poteau)">
+                <textarea id="message" placeholder="Décrivez votre projet en quelques mots..." required></textarea>
+                <button type="submit" class="btn">Envoyer la demande</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Skyline Design Intérieur. Tous droits réservés. Basé à Yaoundé.</p>
+    </footer>
+
+    <!-- Bouton flottant WhatsApp -->
+    <a class="whatsapp-float" href="https://wa.me/237679455590" target="_blank" rel="noopener" aria-label="Contactez via WhatsApp">
+        <i class="fab fa-whatsapp" style="font-size:24px;color:#fff"></i>
+    </a>
+
+    <!-- Script EmailJS CDN -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/index.min.js"></script>
+    
+    <!-- Script JavaScript pour le menu mobile, carrousel et formulaire -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Gestion du FAQ accordion
+            document.querySelectorAll('.faq-question').forEach(question => {
+                question.addEventListener('click', () => {
+                    const faqItem = question.parentElement;
+                    faqItem.classList.toggle('active');
+                    
+                    // Fermer les autres FAQ items
+                    document.querySelectorAll('.faq-item').forEach(item => {
+                        if (item !== faqItem) {
+                            item.classList.remove('active');
+                        }
+                    });
+                });
+            });
+
+            // Menu mobile
+            const mobileMenu = document.getElementById('mobile-menu');
+            const navLinks = document.querySelector('.nav-links');
+
+            mobileMenu.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                const icon = mobileMenu.querySelector('i');
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-times');
+            });
+
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                    const icon = mobileMenu.querySelector('i');
+                    icon.classList.add('fa-bars');
+                    icon.classList.remove('fa-times');
+                });
+            });
+        });
+
+        // Générer dynamiquement les slides portfolio depuis des fichiers numérotés
+        const portfolioWrapper = document.querySelector('.portfolio-swiper .swiper-wrapper');
+        const maxPortfolioImages = 50; // ajuste si tu veux jusqu'à 50 images
+        let portfolioCount = 0;
+        let imagesChecked = 0;
+
+        function initPortfolioSwiper() {
+            if (portfolioCount === 0) {
+                portfolioWrapper.innerHTML = '<p style="padding: 20px; text-align: center; color: #555;">Aucune photo de portfolio trouvée. Place des fichiers <strong>portfolio1.jpg</strong>, <strong>portfolio2.jpg</strong>, etc. dans le dossier <code>images/</code>.</p>';
+                return;
+            }
+            new Swiper('.portfolio-swiper', {
+                slidesPerView: 1,
+                spaceBetween: 20,
+                pagination: {
+                    el: '.swiper-pagination',
+                    clickable: true,
+                },
+                navigation: {
+                    nextEl: '.swiper-button-next',
+                    prevEl: '.swiper-button-prev',
+                },
+                breakpoints: {
+                    768: { slidesPerView: 2 },
+                    1200: { slidesPerView: 3 },
+                },
+                loop: true,
+                autoplay: false,
+            });
+        }
+
+        for (let i = 1; i <= maxPortfolioImages; i++) {
+            const slide = document.createElement('div');
+            slide.className = 'swiper-slide';
+
+            const item = document.createElement('div');
+            item.className = 'portfolio-item';
+
+            const img = document.createElement('img');
+            img.src = `images/portfolio${i}.jpg`;
+            img.alt = `Réalisation ${i}`;
+            img.onload = () => {
+                portfolioCount += 1;
+                imagesChecked += 1;
+                if (imagesChecked === maxPortfolioImages) {
+                    initPortfolioSwiper();
+                }
+            };
+            img.onerror = () => {
+                slide.remove();
+                imagesChecked += 1;
+                if (imagesChecked === maxPortfolioImages) {
+                    initPortfolioSwiper();
+                }
+            };
+
+            const overlay = document.createElement('div');
+            overlay.className = 'portfolio-overlay';
+            overlay.innerHTML = `<h3>Réalisation ${i}</h3><p>Photo de chantier numéro ${i}.</p>`;
+
+            item.appendChild(img);
+            item.appendChild(overlay);
+            slide.appendChild(item);
+            portfolioWrapper.appendChild(slide);
+        }
+
+        // Initialiser EmailJS (utilise le Service ID public)
+        emailjs.init('YOUR_PUBLIC_KEY'); // À remplacer après votre inscription
+
+        // Gestion du formulaire de contact
+        document.getElementById('contactForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            const templateParams = {
+                user_name: document.getElementById('user_name').value,
+                user_email: document.getElementById('user_email').value,
+                project_type: document.getElementById('project_type').value,
+                message: document.getElementById('message').value
+            };
+
+            emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', templateParams)
+                .then(function(response) {
+                    alert('✅ Merci ! Votre demande a été envoyée avec succès. L\'équipe Skyline Design vous recontactera rapidement.');
+                    document.getElementById('contactForm').reset();
+                }, function(error) {
+                    alert('❌ Erreur : ' + JSON.stringify(error));
+                });
+        });
+    </script>
+</body>
+</html>
